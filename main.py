@@ -39,7 +39,7 @@ def check_rain_probability():
     print(f"{CITY_NAME} 今日最高降雨機率: {max_prob}%")
 
     # 判斷是否超過 60%
-    if max_prob > 60:
+    if max_prob > -1:
         return f"☔ 【帶傘提醒】\n{CITY_NAME}今日最高降雨機率為 {max_prob}%（超過 60%），出門請記得帶傘！"
     return None
 
