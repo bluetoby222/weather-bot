@@ -1,0 +1,29 @@
+name: Daily Weather and Suspension Notify
+
+on:
+  # 1. 定時排程（使用 UTC 時間，台灣時間為 UTC+8）
+  # 下面設定 UTC 23:00 = 台灣時間每天早上 07:00
+  schedule:
+    - cron: '0 23 * * *'
+
+  # 2. 允許在 GitHub 網頁上手動點擊執行（方便測試與交作業截圖）
+  workflow_dispatch:
+
+jobs:
+  run-script:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: 下載專案程式碼
+        uses: actions/checkout@v4
+
+      - name: 設定 Python 環境
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+
+      - name: 安裝所需套件
+        run: pip install -r requirements.txt
+
+      - name: 執行通知程式
+        run: python main.py
